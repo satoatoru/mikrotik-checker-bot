@@ -1,0 +1,21 @@
+# One [[device]] table per router.
+#
+# The password is NOT written here. `password_env` is the name of the environment variable
+# (put it in .env) that holds the password of the router account the bot logs in with.
+#
+# 192.0.2.0/24 and 198.51.100.0/24 are address ranges reserved for documentation.
+
+[[device]]
+name = "office"                       # letters, digits, _ and - only; typed after commands
+host = "192.0.2.1"
+username = "monitor"
+password_env = "ROUTER_OFFICE_PASSWORD"
+# port = 8728                         # default: 8728, or 8729 when use_ssl is true
+
+[[device]]
+name = "branch"
+host = "198.51.100.1"
+username = "monitor"
+password_env = "ROUTER_BRANCH_PASSWORD"
+use_ssl = true                        # api-ssl, recommended over the open internet
+ssl_verify = false                    # self-signed certificate; set true with a real one

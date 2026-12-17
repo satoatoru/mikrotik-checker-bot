@@ -1,0 +1,3 @@
+aiogram>=3.4
+RouterOS-api>=0.17
+python-dotenv>=1.0
